@@ -1,0 +1,80 @@
+/* The tool brings its own look, and takes the host page's colours and font when it offers them. */
+.pm { --pm-bg: var(--bg, #fbfaf6); --pm-ink: var(--fg, #171614); --pm-tint: var(--tint, #f1eee5); --pm-pen: var(--pen, #1f3fbf); --pm-dim: color-mix(in srgb, var(--pm-ink) 70%, transparent); --pm-hair: color-mix(in srgb, var(--pm-ink) 18%, transparent); --pm-edge: color-mix(in srgb, var(--pm-ink) 55%, transparent); --pm-top: 0px; font: 16px/1.5 var(--sans, system-ui, sans-serif); color: var(--pm-ink); scroll-margin-top: var(--pm-top); min-height: 100vh; }
+.pm *, .pm *::before { box-sizing: border-box; }
+.pm p, .pm ol, .pm fieldset, .pm legend { margin: 0; padding: 0; border: 0; }
+.pm ol { list-style: none; }
+.pm button { font: inherit; color: inherit; cursor: pointer; }
+.pm [hidden] { display: none !important; }
+.pm :focus-visible { outline: 2px solid var(--pm-pen); outline-offset: 2px; }
+.pm input[type="text"], .pm textarea { width: 100%; min-height: 46px; padding: 10px 12px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--pm-edge); border-radius: 8px; }
+.pm textarea { display: block; resize: vertical; line-height: 1.45; }
+.pm-btn { position: relative; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--pm-ink); background: transparent; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.18s, color 0.18s; }
+.pm button.pm-main { background: var(--pm-pen); border-color: var(--pm-pen); color: #fff; }
+.pm button:disabled { opacity: 0.5; cursor: wait; }
+@media (hover: hover) { .pm .pm-btn:hover { background: var(--pm-ink); border-color: var(--pm-ink); color: var(--pm-bg); } }
+.pm-btn input[type="file"] { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.pm-btn:has(input:focus-visible) { outline: 2px solid var(--pm-pen); outline-offset: 2px; }
+.pm-quiet { min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+
+.pm-switch, .pm-views, .pm-ui-lang { display: flex; }
+.pm-switch button, .pm-views button, .pm-ui-lang button { min-height: 44px; padding: 0 16px; border: 1px solid var(--pm-ink); background: none; font-size: 15px; }
+.pm-switch button + button, .pm-views button + button, .pm-ui-lang button + button { border-left: 0; }
+.pm-switch [aria-pressed="true"], .pm-views [aria-pressed="true"], .pm-ui-lang [aria-pressed="true"] { background: var(--pm-ink); color: var(--pm-bg); }
+.pm-switch { position: sticky; top: var(--pm-top); z-index: 5; padding: 10px 0; background: var(--pm-bg); }
+.pm-switch button { flex: 1; }
+.pm[data-side="edit"] .pm-right-side, .pm[data-side="see"] .pm-left-side { display: none; }
+
+.pm-ui-lang { margin-bottom: 24px; }
+.pm-ui-lang button { font-size: 14px; }
+.pm-intro { max-width: 34em; }
+.pm-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
+.pm-note { margin-top: 12px !important; font-size: 14px; color: var(--pm-dim); }
+.pm details { border-top: 1px solid var(--pm-hair); scroll-margin-top: calc(var(--pm-top) + 70px); }
+.pm details:first-of-type { margin-top: 24px; }
+.pm summary { display: flex; align-items: center; gap: 12px; min-height: 60px; cursor: pointer; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; list-style: none; }
+.pm summary::-webkit-details-marker { display: none; }
+.pm summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: 0 6px 4px auto; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.pm details[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+.pm summary small { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--pm-dim); }
+.pm-fields { display: grid; gap: 22px; padding: 4px 0 32px; }
+.pm-field label:not(.pm-btn, .pm-choice, .pm-swatch), .pm-label, .pm legend { display: block; margin-bottom: 6px !important; font-size: 15px; font-weight: 500; }
+.pm-hint { margin: -4px 0 8px !important; font-size: 14px; line-height: 1.4; color: var(--pm-dim); }
+.pm-short input { max-width: 180px; }
+.pm-left { font-size: 13px; color: var(--pm-dim); }
+.pm-problem { font-size: 14px; color: #a3260f; }
+.pm-image { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pm-image img { width: 88px; height: 64px; object-fit: contain; background: #fff; border: 1px solid var(--pm-hair); }
+.pm-item { display: grid; gap: 16px; padding: 8px 16px 18px; margin-bottom: 12px; background: var(--pm-tint); border-radius: 14px; }
+.pm-item-head { display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--pm-dim); }
+.pm-item-head button { color: var(--pm-ink); }
+.pm-colours, .pm-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pm-swatch { position: relative; width: 44px; height: 44px; }
+.pm-swatch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pm-swatch span { display: block; height: 100%; border: 3px solid var(--pm-bg); outline: 1px solid var(--pm-hair); }
+.pm-swatch input:checked + span { outline: 2px solid var(--pm-ink); }
+.pm-swatch input:focus-visible + span { outline: 2px solid var(--pm-pen); outline-offset: 2px; }
+.pm input[type="color"] { width: 60px; height: 44px; padding: 3px; background: #fff; border: 1px solid var(--pm-edge); cursor: pointer; }
+.pm-choice { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 14px; cursor: pointer; }
+.pm-choice input { width: 20px; height: 20px; accent-color: var(--pm-pen); }
+.pm-files { padding-top: 24px; border-top: 1px solid var(--pm-hair); }
+.pm-form > .pm-hint { margin-top: 12px !important; }
+
+.pm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+.pm-downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+.pm-status { min-height: 22px; font-size: 14px; color: var(--pm-dim); }
+.pm-pages { display: grid; gap: 20px; padding: 10px 0 40px; }
+.pm-page { display: block; width: 100%; padding: 0; border: 0; background: #fff; box-shadow: 0 0 0 1px var(--pm-hair), 0 6px 20px rgba(23, 22, 20, 0.07); }
+.pm-page svg { display: block; width: 100%; height: auto; }
+
+@media (min-width: 960px) {
+  .pm { display: grid; grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .pm-switch { display: none; }
+  .pm .pm-left-side, .pm .pm-right-side { display: block !important; }
+  .pm-right-side { position: sticky; top: var(--pm-top); }
+  .pm-pages { max-height: calc(100vh - var(--pm-top) - 100px); overflow-y: auto; padding: 10px 14px 40px 2px; overscroll-behavior: contain; }
+  .pm-pages[data-view="profile"] { grid-template-columns: 1fr 1fr; align-content: start; }
+}
+.pm-switch button:first-child, .pm-views button:first-child, .pm-ui-lang button:first-child { border-radius: 8px 0 0 8px; }
+.pm-switch button:last-child, .pm-views button:last-child, .pm-ui-lang button:last-child { border-radius: 0 8px 8px 0; }
+.pm-swatch span, .pm input[type="color"], .pm-image img { border-radius: 8px; }
+.pm-choice input { width: 24px; height: 24px; }

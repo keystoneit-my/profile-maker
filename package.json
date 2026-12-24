@@ -1,0 +1,22 @@
+{
+  "name": "profile-maker",
+  "version": "1.0.0",
+  "description": "Company profiles and pitch decks for Malaysian businesses, in English and Malay. Runs in the browser.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "pptxgenjs": "^4.0.1"
+  },
+  "devDependencies": {
+    "vite": "^8.3.7"
+  },
+  "overrides": {
+    "image-size": "^2.4.0"
+  }
+}
