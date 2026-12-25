@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sections, blank, normalise } from '../src/schema.js';
-import { ui } from '../src/i18n.js';
+import { ui } from '../src/words.js';
 import { sample } from '../src/sample.js';
 import { profile } from '../src/layout/profile.js';
 import { deck } from '../src/layout/deck.js';
@@ -10,9 +10,9 @@ import { contrast, palette } from '../src/colour.js';
 // Close to the real fonts, erring wide.
 const measure = (s, font, size) => [...String(s)].reduce((w, c) => w + (/[ilj.,'’ ]/.test(c) ? 0.3 : /[mwMW@]/.test(c) ? 0.9 : /[A-Z0-9]/.test(c) ? 0.68 : 0.56), 0) * size * (font === 'serif' ? 0.85 : 1);
 
-const words = 'membina kitchens yang tahan twenty tahun untuk every home ';
+const words = 'building kitchens that last twenty years for every home ';
 const PNG = 'data:image/png;base64,iVBORw0KGgo=';
-const fill = (f) => (f.type === 'image' ? PNG : f.key === 'clients' ? 'Contoh Electronics Sdn. Bhd.\n'.repeat(20) : words.repeat(20)).slice(0, f.type === 'image' ? undefined : f.max);
+const fill = (f) => (f.type === 'image' ? PNG : f.key === 'clients' ? 'Example Electronics Sdn. Bhd.\n'.repeat(20) : words.repeat(20)).slice(0, f.type === 'image' ? undefined : f.max);
 function full(change = (f, v) => v) {
   const d = blank();
   for (const s of sections) for (const f of s.fields) {
@@ -40,10 +40,9 @@ const cases = {
   'longest answers': full(),
   'longest answers, no pictures': full((f, v) => (f.type === 'image' ? '' : v)),
   'one unbroken word': full((f, v) => (f.type === 'image' ? '' : 'W'.repeat(f.max))),
-  'name only': { ...blank(), name: 'Contoh' },
+  'name only': { ...blank(), name: 'Example' },
   nothing: blank(),
-  'English example': normalise(sample.en),
-  'Malay example': normalise(sample.ms),
+  'the example': normalise(sample),
 };
 for (const [label, data] of Object.entries(cases)) {
   for (const heading of ['sans', 'serif']) {
@@ -56,21 +55,24 @@ for (const [label, data] of Object.entries(cases)) {
 }
 
 test('empty answers add no pages', () => {
-  assert.equal(profile({ ...blank(), name: 'Contoh' }, measure).pages.length, 1);
-  assert.equal(deck({ ...blank(), name: 'Contoh' }, measure).pages.length, 1);
+  assert.equal(profile({ ...blank(), name: 'Example' }, measure).pages.length, 1);
+  assert.equal(deck({ ...blank(), name: 'Example' }, measure).pages.length, 1);
 });
 
-test('both languages have a label for every question', () => {
+test('there is a label for every question', () => {
   const keys = sections.flatMap((s) => s.fields.flatMap((f) => [f.key, ...(f.fields || []).map((g) => `${f.key}.${g.key}`)]));
-  for (const lang of ['en', 'ms']) for (const k of keys) assert.ok(ui[lang].fields[k]?.[0], `${lang}: ${k}`);
-  assert.deepEqual(Object.keys(ui.en).sort(), Object.keys(ui.ms).sort());
+  for (const k of keys) assert.ok(ui.fields[k]?.[0], k);
 });
 
-test('the examples fit the form’s own limits', () => {
-  for (const lang of ['en', 'ms']) {
-    const clean = normalise(sample[lang]);
-    for (const [k, v] of Object.entries(sample[lang])) assert.deepEqual(clean[k], v, `${lang}: ${k}`);
-  }
+test('the example fits the form’s own limits', () => {
+  const clean = normalise(sample);
+  for (const [k, v] of Object.entries(sample)) assert.deepEqual(clean[k], v, k);
+});
+
+test('work saved by an older version, with a language choice in it, still opens', () => {
+  const d = normalise({ ...sample, look: { ...sample.look, lang: 'ms' } });
+  assert.deepEqual(d, normalise(sample));
+  assert.ok(profile(d, measure).pages.flatMap((p) => p.items).some((it) => it.value === 'About us'));
 });
 
 test('a saved copy can’t bring in anything but words and pictures', () => {

@@ -1,5 +1,5 @@
 // Every question the form asks, in order. The form, the saved file and the two documents all
-// follow this list, so adding a question starts here. Labels are in i18n.js under the same key.
+// follow this list, so adding a question starts here. Labels are in words.js under the same key.
 export const text = (key, max, extra = {}) => ({ key, type: 'text', max, ...extra });
 const long = (key, max, extra = {}) => ({ key, type: 'long', max, ...extra });
 const image = (key, extra = {}) => ({ key, type: 'image', ...extra });
@@ -39,12 +39,12 @@ export const sections = [
 export const suggestions = {
   certs: ['SSM', 'MOF (ePerolehan)', 'CIDB', 'SST', 'Halal (JAKIM)', 'HRD Corp', 'SPKK', 'ISO 9001'],
 };
-export const looks = { heading: ['sans', 'serif'], lang: ['en', 'ms'] };
+export const looks = { heading: ['sans', 'serif'] };
 const DEFAULT_COLOUR = '#1d4a3a';
 
 export const blankItem = (field) => Object.fromEntries(field.fields.map((f) => [f.key, '']));
 export function blank() {
-  const data = { look: { colour: DEFAULT_COLOUR, heading: 'sans', lang: 'en' } };
+  const data = { look: { colour: DEFAULT_COLOUR, heading: 'sans' } };
   for (const s of sections) for (const f of s.fields) data[f.key] = f.type === 'list' ? [] : '';
   return data;
 }
@@ -68,6 +68,6 @@ export function normalise(input) {
   }
   const look = from.look || {};
   if (/^#[0-9a-f]{6}$/i.test(look.colour)) out.look.colour = look.colour;
-  for (const k of ['heading', 'lang']) if (looks[k].includes(look[k])) out.look[k] = look[k];
+  if (looks.heading.includes(look.heading)) out.look.heading = look.heading;
   return out;
 }

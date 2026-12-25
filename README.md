@@ -1,16 +1,12 @@
 # Profile Maker
 
-Fill in one form and download a company profile (PDF) and a pitch deck (PDF or an editable PowerPoint file). Made for Malaysian businesses, in English and Malay.
+Fill in one form and download a company profile (PDF) and a pitch deck (PDF or an editable PowerPoint file). Made for Malaysian businesses.
 
 - **Private.** What you type and the pictures you add stay in your browser. There is no server and no account.
 - **One set of answers, two documents.** Empty answers are left out, so nothing prints half-finished.
-- **Local.** Room for SSM, MOF, CIDB and Halal registrations, and documents in English or Malay.
+- **Local.** Room for SSM, MOF, CIDB and Halal registrations.
 
 Use it at https://keystoneit.my/resources/profile-maker/
-
-## Bahasa Melayu
-
-Isi satu borang dan muat turun profil syarikat (PDF) serta pembentangan (PDF atau PowerPoint yang boleh disunting). Semua maklumat kekal dalam pelayar anda. Tiada akaun diperlukan.
 
 ## Run it yourself
 
@@ -35,7 +31,7 @@ It uses the page's `--bg`, `--fg`, `--tint`, `--pen` and `--sans` CSS variables 
 | File | What it does |
 | --- | --- |
 | `src/schema.js` | Every question, its length limit and which document it feeds |
-| `src/i18n.js` | The form's words in English and Malay |
+| `src/words.js` | The form's words |
 | `src/layout/` | Places text and pictures on A4 pages and 16:9 slides |
 | `src/render/` | Draws those pages as the preview, a PDF or a PowerPoint file |
 

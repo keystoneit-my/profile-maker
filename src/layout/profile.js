@@ -7,7 +7,7 @@ const W = 595.28, H = 841.89, M = 48, COL = 190, CW = W - M - COL, FOOT = H - 56
 
 export function profile(data, measure) {
   const d = new Doc({ width: W, height: H, measure });
-  const t = docWords[data.look.lang];
+  const t = docWords;
   const c = palette(data.look.colour);
   const head = data.look.heading === 'serif' ? 'serif' : 'bold';
   const loud = head === 'serif' ? 1.18 : 1; // the serif is drawn smaller, so it is set larger
