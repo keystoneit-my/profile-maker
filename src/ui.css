@@ -16,16 +16,14 @@
 .pm-btn:has(input:focus-visible) { outline: 2px solid var(--pm-pen); outline-offset: 2px; }
 .pm-quiet { min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
-.pm-switch, .pm-views, .pm-ui-lang { display: flex; }
-.pm-switch button, .pm-views button, .pm-ui-lang button { min-height: 44px; padding: 0 16px; border: 1px solid var(--pm-ink); background: none; font-size: 15px; }
-.pm-switch button + button, .pm-views button + button, .pm-ui-lang button + button { border-left: 0; }
-.pm-switch [aria-pressed="true"], .pm-views [aria-pressed="true"], .pm-ui-lang [aria-pressed="true"] { background: var(--pm-ink); color: var(--pm-bg); }
+.pm-switch, .pm-views { display: flex; }
+.pm-switch button, .pm-views button { min-height: 44px; padding: 0 16px; border: 1px solid var(--pm-ink); background: none; font-size: 15px; }
+.pm-switch button + button, .pm-views button + button { border-left: 0; }
+.pm-switch [aria-pressed="true"], .pm-views [aria-pressed="true"] { background: var(--pm-ink); color: var(--pm-bg); }
 .pm-switch { position: sticky; top: var(--pm-top); z-index: 5; padding: 10px 0; background: var(--pm-bg); }
 .pm-switch button { flex: 1; }
 .pm[data-side="edit"] .pm-right-side, .pm[data-side="see"] .pm-left-side { display: none; }
 
-.pm-ui-lang { margin-bottom: 24px; }
-.pm-ui-lang button { font-size: 14px; }
 .pm-intro { max-width: 34em; }
 .pm-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
 .pm-note { margin-top: 12px !important; font-size: 14px; color: var(--pm-dim); }
@@ -74,7 +72,7 @@
   .pm-pages { max-height: calc(100vh - var(--pm-top) - 100px); overflow-y: auto; padding: 10px 14px 40px 2px; overscroll-behavior: contain; }
   .pm-pages[data-view="profile"] { grid-template-columns: 1fr 1fr; align-content: start; }
 }
-.pm-switch button:first-child, .pm-views button:first-child, .pm-ui-lang button:first-child { border-radius: 8px 0 0 8px; }
-.pm-switch button:last-child, .pm-views button:last-child, .pm-ui-lang button:last-child { border-radius: 0 8px 8px 0; }
+.pm-switch button:first-child, .pm-views button:first-child { border-radius: 8px 0 0 8px; }
+.pm-switch button:last-child, .pm-views button:last-child { border-radius: 0 8px 8px 0; }
 .pm-swatch span, .pm input[type="color"], .pm-image img { border-radius: 8px; }
 .pm-choice input { width: 24px; height: 24px; }

@@ -1,7 +1,7 @@
 {
   "name": "profile-maker",
   "version": "1.0.0",
-  "description": "Company profiles and pitch decks for Malaysian businesses, in English and Malay. Runs in the browser.",
+  "description": "Company profiles and pitch decks for Malaysian businesses. Runs in the browser.",
   "license": "MIT",
   "type": "module",
   "scripts": {

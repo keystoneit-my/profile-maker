@@ -8,7 +8,7 @@ const W = 960, H = 540, M = 56, CW = W - M * 2, GAP = 32;
 
 export function deck(data, measure) {
   const d = new Doc({ width: W, height: H, measure });
-  const t = docWords[data.look.lang];
+  const t = docWords;
   const c = palette(data.look.colour);
   const head = data.look.heading === 'serif' ? 'serif' : 'bold';
   const loud = head === 'serif' ? 1.15 : 1;

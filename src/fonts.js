@@ -19,7 +19,7 @@ export function loadFonts() {
   return ready;
 }
 
-// The bundled fonts cover Latin letters only (English and Malay).
+// The bundled fonts cover Latin letters only.
 export const UNPRINTABLE = /[^\u0000-\u024f\u2010-\u2027\u2030-\u203a\u20ac\u2122\u2212\s]/u;
 const STRIP = new RegExp(UNPRINTABLE.source, 'gu');
 export function printable(data) {
