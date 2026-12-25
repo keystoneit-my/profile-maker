@@ -34,7 +34,7 @@ export async function mount(root) {
       <div class="pm-image">${value ? `<img src="${esc(value)}" alt="">` : ''}
         <label class="pm-btn"><input type="file" accept="image/*" id="${key}" data-image="${path}"${f.keepShape ? ' data-shape' : ''} aria-labelledby="${key}-l">${esc(value ? t.change : t.choose)}</label>
         ${value ? `<button type="button" class="pm-quiet" data-unimage="${path}">${esc(t.remove)}</button>` : ''}</div><p class="pm-problem" role="alert"></p></div>`;
-    const attrs = `id="${key}" data-path="${path}" maxlength="${f.max}"${by}`;
+    const attrs = `id="${key}" data-path="${path}" maxlength="${f.max}" placeholder="${esc(t.examples[wordKey])}"${by}`;
     const input = f.type === 'long'
       ? `<textarea ${attrs} rows="${f.max > 400 ? 6 : 3}">${esc(value)}</textarea>`
       : `<input type="text" autocomplete="off" ${attrs} value="${esc(value)}"${f.inputmode ? ` inputmode="${f.inputmode}"` : ''}${f.suggest ? ` list="${uid}-${f.suggest}"` : ''}>`;

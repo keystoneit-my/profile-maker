@@ -64,6 +64,12 @@ test('there is a label for every question', () => {
   for (const k of keys) assert.ok(ui.fields[k]?.[0], k);
 });
 
+test('every typed question has a faded example that fits it', () => {
+  const typed = sections.flatMap((s) => s.fields.flatMap((f) => (f.fields ? f.fields.map((g) => [`${f.key}.${g.key}`, g]) : [[f.key, f]]))).filter(([, f]) => f.type !== 'image');
+  for (const [k, f] of typed) assert.ok(ui.examples[k] && ui.examples[k].length <= f.max, k);
+  assert.equal(Object.keys(ui.examples).length, typed.length);
+});
+
 test('the example fits the form’s own limits', () => {
   const clean = normalise(sample);
   for (const [k, v] of Object.entries(sample)) assert.deepEqual(clean[k], v, k);
